@@ -6,8 +6,9 @@ class Doctor(Base):
     __tablename__ = "doctors"
 
     id = Column(Integer, primary_key=True, index=True)
-    name = Column(String, nullable=False)
-    specialization = Column(String)
+    username = Column(String, unique=True, index=True)
+    password = Column(String)
+    specialization = Column(String, default="general")
 
     # Relationship
-    appointments = relationship("Appointment", back_populates="doctor")
+    # appointments = relationship("Appointment", back_populates="doctor")

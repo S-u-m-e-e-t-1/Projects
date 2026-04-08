@@ -6,14 +6,15 @@ from backend.database.base import Base
 class Appointment(Base):
     __tablename__ = "appointments"
 
+    # ✅ PRIMARY KEY (REQUIRED)
     id = Column(Integer, primary_key=True, index=True)
 
     user_id = Column(Integer, ForeignKey("users.id"))
     doctor_id = Column(Integer, ForeignKey("doctors.id"))
 
     appointment_time = Column(DateTime, default=lambda: datetime.now(timezone.utc))
-    status = Column(String, default="pending")  # pending, approved, rejected
+    status = Column(String, default="pending")
 
-    # Relationships
-    user = relationship("User", back_populates="appointments")
-    doctor = relationship("Doctor", back_populates="appointments")
+    # relationships (optional for now)
+    user = relationship("User")
+    doctor = relationship("Doctor")
