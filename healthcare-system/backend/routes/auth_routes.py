@@ -4,6 +4,7 @@ from sqlalchemy.orm import Session
 from backend.database.db import get_db
 from backend.schemas.user_schema import UserCreate
 from backend.services.auth_service import create_user, authenticate_user
+from backend.auth.jwt_handler import create_access_token
 
 router = APIRouter()
 
@@ -25,7 +26,12 @@ def login(user: UserCreate, db: Session = Depends(get_db)):
     if not db_user:
         raise HTTPException(status_code=401, detail="Invalid credentials")
 
+    token = create_access_token({
+        "sub": db_user.username,
+        "role": db_user.role    
+    })
+
     return {
-        "message": "Login successful",
-        "role": db_user.role
+        "access_token": token,
+        "token_type": "bearer"
     }
