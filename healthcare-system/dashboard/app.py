@@ -4,7 +4,7 @@ import requests
 app = Flask(__name__)
 app.secret_key = "secret"
 
-BASE_URL = "http://127.0.0.1:8000"
+BASE_URL = "http://backend:8000"
 
 
 # 🟢 Home → Login
@@ -113,9 +113,11 @@ def register():
         return res.text
 
     return render_template("register.html")
+
 @app.route("/logout")
 def logout():
     session.clear()   # ✅ removes token
     return redirect("/")
+
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(host="0.0.0.0", port=5000, debug=True)

@@ -1,297 +1,203 @@
-# 🏥Healthcare Appointment System
+# 🏥 Healthcare Appointment System
 
-**(Flask + FastAPI End-to-End Project)**
-
----
-
-## 🚀 Project Overview
-
-This project is a **full-stack healthcare appointment and diagnosis system** built using:
-
-* **FastAPI** → High-performance backend APIs
-* **Flask** → Admin & user dashboard (UI layer)
-* **SQLite** → Database
-
-It demonstrates real-world skills like:
-
-* API development
-* Authentication (JWT)
-* Full-stack integration
-* Deployment
+A simple full-stack project built using **FastAPI (backend)** and **Flask (frontend)** to manage doctor appointments.
 
 ---
 
-## 🧩 System Architecture
+# 🚀 Features
 
-```
-Frontend (HTML / Flask Templates)
-        ↓
-Flask Dashboard (UI Layer)
-        ↓
-FastAPI Backend (Core APIs)
-        ↓
-Database (SQLite/PostgreSQL)
-        ↓
-Optional ML Module
-```
+### 🔐 Authentication
 
----
+* User & Doctor registration
+* Login using username & password
+* JWT token-based authentication
 
-## 🛠️ Tech Stack
+### 👥 Roles
 
-### Backend
+* Two roles:
+  * **User (Patient)**
+  * **Doctor**
 
-* FastAPI
-* Flask
-* SQLAlchemy
-* JWT Authentication
+### 📅 Appointment System
 
-### Database
+* Users can book appointments
+* Doctors can:
+  * Approve
+  * Reject appointments
+* View appointments
 
-* SQLite (development)
-* PostgreSQL (production)
+### 🖥️ Frontend (Flask)
 
-### Optional AI
-
-* Scikit-learn
-* LangChain (future scope)
-
-### Deployment
-
-* Render / Railway / AWS
-* Docker (optional)
+* Login page
+* Dashboard
+* Book appointment page
+* View appointments
+* Logout functionality
 
 ---
 
-## 📂 Project Structure
+# 🧠 Tech Stack
+
+* **Backend:** FastAPI
+* **Frontend:** Flask
+* **Database:** SQLite
+* **ORM:** SQLAlchemy
+* **Auth:** JWT
+* **API Testing:** Swagger UI / Postman
+
+---
+
+# 📁 Project Structure
 
 ```
 healthcare-system/
-│── backend/ (FastAPI)
+│
+├── backend/
 │   ├── main.py
-│   ├── models.py
-│   ├── schemas.py
+│   ├── models/
+│   ├── schemas/
 │   ├── routes/
 │   ├── services/
 │   └── auth/
 │
-│── dashboard/ (Flask)
+├── dashboard/
 │   ├── app.py
 │   ├── templates/
-│   ├── static/
+│   │   ├── login.html
+│   │   ├── dashboard.html
+│   │   ├── book.html
+│   │   └── appointments.html
 │
-│── ml_module/
-│   ├── model.py
-│   └── predict.py
-│
-│── database/
-│   └── db.py
-│
-│── requirements.txt
-│── docker-compose.yml
-│── README.md
+├── healthcare.db
+└── README.md
 ```
 
 ---
 
-## ✨ Features
+# ⚙️ Setup Instructions
 
-### 👤 User
+## 1️⃣ Clone Project
 
-* Register & Login (JWT)
-* Book appointment
+```bash
+git clone <your-repo-url>
+cd healthcare-system
+```
+
+---
+
+## 2️⃣ Create Virtual Environment
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate   # Windows
+```
+
+---
+
+## 3️⃣ Install Dependencies
+
+```bash
+pip install fastapi uvicorn flask requests sqlalchemy passlib python-jose
+```
+
+---
+
+## ▶️ Run Backend (FastAPI)
+
+```bash
+uvicorn backend.main:app --reload
+```
+
+👉 Open:
+
+```
+http://127.0.0.1:8000/docs
+```
+
+---
+
+## ▶️ Run Frontend (Flask)
+
+```bash
+python dashboard/app.py
+```
+
+👉 Open:
+
+```
+http://127.0.0.1:5000
+```
+
+---
+
+# 🔑 API Endpoints
+
+## Auth
+
+* `POST /auth/register`
+* `POST /auth/login`
+
+## User
+
+* `GET /users/profile`
+
+## Doctor
+
+* `GET /doctors/dashboard`
+
+## Appointments
+
+* `POST /appointments/` → Book
+* `GET /appointments/my` → View
+* `PUT /appointments/{id}` → Approve/Reject
+
+---
+
+# 🧪 How to Use
+
+### 1. Register
+
+Use API:
+
+```
+/auth/register
+```
+
+---
+
+### 2. Login
+
+* Login from UI or API
+* Copy token if using API
+
+---
+
+### 3. Use App
+
+* Book appointment (User)
 * View appointments
-
-### 👨‍⚕️ Doctor
-
-* View appointments
-* Approve / Reject requests
-* Add prescriptions (optional)
-
-### 📊 Admin (Flask Dashboard)
-
-* Manage users & doctors
-* View analytics
-
-### ⚡ Backend APIs (FastAPI)
-
-* `/auth` → login/register
-* `/users` → user data
-* `/doctors` → doctor data
-* `/appointments` → booking system
-
-### 🤖 Optional AI
-
-* Symptom → Disease prediction
-* Basic chatbot
+* Approve/Reject (Doctor)
 
 ---
 
-## 📅 5-Day Execution Plan
+### 4. Logout
+
+* Click logout button in dashboard
 
 ---
 
-### 🗓️ Day 1: Setup + Backend Basics
+# 🎯 Key Learnings
 
-**Goal:** FastAPI + Database ready
-
-**Tasks:**
-
-* Setup project structure
-* Configure FastAPI
-* Setup SQLite DB
-* Create models:
-  * User
-  * Doctor
-  * Appointment
-* Implement:
-  * `/register`
-  * `/login` (JWT)
-
-**Output:**
-
-* Backend running
-* Authentication working
+* Building REST APIs using FastAPI
+* Connecting frontend (Flask) with backend
+* Handling authentication using JWT
+* Role-based access (user & doctor)
+* Database relationships using SQLAlchemy
 
 ---
 
-### 🗓️ Day 2: Appointment System
+# ⚠️ Notes
 
-**Goal:** Core functionality
-
-**Tasks:**
-
-* Book appointment API
-* View appointments
-* Doctor approval/rejection
-* Add relationships (User ↔ Doctor)
-* Role-based access
-
-**Output:**
-
-* Full booking flow via APIs
-
----
-
-### 🗓️ Day 3: Flask Dashboard
-
-**Goal:** UI layer
-
-**Tasks:**
-
-* Setup Flask app
-* Create pages:
-  * Login/Register
-  * Dashboard
-  * Appointment booking
-* Connect Flask → FastAPI (using requests)
-
-**Output:**
-
-* Working UI
-* API integration complete
-
----
-
-### 🗓️ Day 4: Enhancement
-
-**Goal:** Improve usability
-
-**Tasks:**
-
-* Doctor dashboard
-* Approve/reject UI
-* Add Bootstrap styling
-* Error handling
-* Logging
-* Code cleanup (services layer)
-
-**Optional:**
-
-* Add dummy AI prediction
-
-**Output:**
-
-* Clean, functional system
-
----
-
-### 🗓️ Day 5: Deployment
-
-**Goal:** Make project live
-
-**Tasks:**
-
-* Add `requirements.txt`
-* Add Dockerfile (optional)
-* Deploy:
-  * Backend → Render/Railway
-  * Flask → same or separate
-* Create README
-* Add screenshots
-
-**Output:**
-
-* Live deployed app
-* GitHub-ready project
-
----
-
-## 🎯 Learning Outcomes
-
-* REST API design with FastAPI
-* Flask frontend integration
-* JWT authentication
-* Database modeling (SQLAlchemy)
-* Clean architecture (routes, services)
-* Deployment workflow
-
----
-
-## 💡 Future Improvements
-
-* Email/SMS notifications
-* Calendar integration
-* Charts & analytics
-* Advanced AI chatbot
-* Mobile app (React Native)
-
----
-
-## ⚠️ Notes
-
-* Focus on **MVP (Minimum Viable Product)**
-* Avoid over-engineering in 5 days
-* Prioritize:
-  * Functionality
-  * Clean code
-  * Deployment
-
----
-
-## 📌 Final Deliverable
-
-* ✅ FastAPI backend
-* ✅ Flask dashboard
-* ✅ Authentication system
-* ✅ Appointment workflow
-* ✅ Deployed application
-* ✅ GitHub repository
-
----
-
-## 🙌 Contribution
-
-Feel free to fork and improve this project!
-
----
-
-## 📄 License
-
-This project is for educational purposes.
-
-If you want next, I can generate:
-
-* ✅ Starter code for Day 1
-* ✅ API templates
-* ✅ Deployment steps (Render/AWS)
+* SQLite is used for simplicity
+* Doctor and User are stored in the same table
+* Role decides access permissions

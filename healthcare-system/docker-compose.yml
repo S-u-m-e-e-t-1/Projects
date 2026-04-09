@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  backend:
+    build: .
+    container_name: healthcare-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app/backend
+      - ./healthcare.db:/app/healthcare.db
+    environment:
+      - PYTHONUNBUFFERED=1
+    command: uvicorn backend.main:app --host 0.0.0.0 --port 8000 --reload
+    networks:
+      - healthcare-network
+
+  frontend:
+    build: .
+    container_name: healthcare-frontend
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./dashboard:/app/dashboard
+    environment:
+      - PYTHONUNBUFFERED=1
+      - FLASK_ENV=development
+    command: python dashboard/app.py
+    depends_on:
+      - backend
+    networks:
+      - healthcare-network
+
+networks:
+  healthcare-network:
+    driver: bridge
