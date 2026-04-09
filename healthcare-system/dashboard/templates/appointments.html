@@ -1,0 +1,41 @@
+<h2>My Appointments</h2>
+
+<table border="1">
+  <tr>
+    <th>ID</th>
+    <th>User ID</th>
+    <th>Doctor ID</th>
+    <th>Time</th>
+    <th>Status</th>
+    <th>Action</th>
+  </tr>
+
+  {% for appt in appointments %}
+  <tr>
+    <td>{{ appt.id }}</td>
+    <td>{{ appt.user_id }}</td>
+    <td>{{ appt.doctor_id }}</td>
+    <td>{{ appt.appointment_time }}</td>
+    <td>{{ appt.status }}</td>
+
+    <td>
+      {% if appt.status == "pending" %}
+      <form method="post" style="display:inline;">
+        <input type="hidden" name="appt_id" value="{{ appt.id }}">
+        <input type="hidden" name="status" value="approved">
+        <button type="submit">Approve</button>
+      </form>
+
+      <form method="post" style="display:inline;">
+        <input type="hidden" name="appt_id" value="{{ appt.id }}">
+        <input type="hidden" name="status" value="rejected">
+        <button type="submit">Reject</button>
+      </form>
+      {% else %}
+        {{ appt.status }}
+      {% endif %}
+    </td>
+
+  </tr>
+  {% endfor %}
+</table>

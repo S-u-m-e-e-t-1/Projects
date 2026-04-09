@@ -21,7 +21,7 @@ def book_appointment(
     db: Session = Depends(get_db),
     current_user=Depends(get_current_user)
 ):
-    if current_user["role"] != "user":
+    if current_user.role != "user":
         raise HTTPException(status_code=403, detail="Only users can book")
 
     appt = create_appointment(
@@ -54,7 +54,7 @@ def change_status(
     db: Session = Depends(get_db),
     current_user=Depends(get_current_user)
 ):
-    if current_user["role"] != "doctor":
+    if current_user.role != "doctor":
         raise HTTPException(status_code=403, detail="Doctor only")
 
     appt = update_status(db, appt_id, status)
