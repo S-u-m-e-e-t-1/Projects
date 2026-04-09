@@ -32,14 +32,20 @@ def login():
 # 🟢 Dashboard
 @app.route("/dashboard")
 def dashboard():
+    if "token" not in session:
+        return redirect("/")   # 🔒 not logged in
+
     return render_template("dashboard.html")
 
 
 # 🟢 Book Appointment
 @app.route("/book", methods=["GET", "POST"])
 def book():
+   
     if request.method == "POST":
         token = session.get("token")
+        if "token" not in session:
+         return redirect("/")
 
         headers = {
             "Authorization": f"Bearer {token}"
@@ -107,6 +113,9 @@ def register():
         return res.text
 
     return render_template("register.html")
-
+@app.route("/logout")
+def logout():
+    session.clear()   # ✅ removes token
+    return redirect("/")
 if __name__ == "__main__":
     app.run(debug=True)

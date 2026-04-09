@@ -1,4 +1,4 @@
-# 🏥 AI-Powered Healthcare Appointment System
+# 🏥Healthcare Appointment System
 
 **(Flask + FastAPI End-to-End Project)**
 
@@ -10,8 +10,7 @@ This project is a **full-stack healthcare appointment and diagnosis system** bui
 
 * **FastAPI** → High-performance backend APIs
 * **Flask** → Admin & user dashboard (UI layer)
-* **SQLite/PostgreSQL** → Database
-* **Optional AI Module** → Disease prediction / chatbot
+* **SQLite** → Database
 
 It demonstrates real-world skills like:
 
